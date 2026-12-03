@@ -68,6 +68,39 @@ cd web && vercel --prod
 
 Refresh = re-run the screener (it rewrites `web/alerts.json`) + redeploy.
 
+Live: https://longtail-sol-screener.vercel.app/
+
+### What's new
+
+- **Grid / List toggle** — the alert feed switches between the card grid
+  (score ring gauges, buy/sell split bars) and a compact List view (one
+  row per alert, reasons behind a Detail expander). The choice is saved in
+  the browser, so it sticks across reloads.
+- **Per-pool price chart** — every alert has a live GeckoTerminal price
+  chart (15-min candles, dark theme). In Grid view click **Chart** on a
+  card; in List view open **Detail**. The chart iframe is only created when
+  you open it, so the page stays light.
+- **Mobile fixes** — in List view the token name is a link to the pool and
+  the GeckoTerminal button is fully visible (it used to be clipped to a
+  lone arrow).
+
+### Screenshots
+
+Grid view:
+
+![Grid view](docs/screenshots/grid.png)
+
+List view:
+
+![List view](docs/screenshots/list.png)
+
+### Demo video
+
+`demo-video.mp4` (under 3 min, English voiceover) — dashboard walkthrough,
+Grid/List toggle, per-pool chart, Telegram alert format, and README tour.
+The video file is kept out of the repo; see the submission notes for the
+link.
+
 ## Files
 
 | File | What it is |
@@ -77,6 +110,9 @@ Refresh = re-run the screener (it rewrites `web/alerts.json`) + redeploy.
 | `telegram.py` | Telegram message format + Bot API sender (dry-run by default) |
 | `web/index.html` | Dashboard (static) |
 | `web/alerts.json` | Dashboard data snapshot, written by the screener |
+| `docs/screenshots/grid.png` | Dashboard screenshot — Grid view |
+| `docs/screenshots/list.png` | Dashboard screenshot — List view |
+| `demo-video.mp4` | Demo video, under 3 min (kept out of git) |
 | `REPORT.md` | Build report: calibration, smoke test, blockers |
 | `.env.example` | Placeholder env vars only — no real keys |
 

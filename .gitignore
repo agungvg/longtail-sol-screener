@@ -3,3 +3,6 @@
 data/
 __pycache__/
 *.log
+demo-video.mp4
+egress-watch.sh
+.egress-watch.log

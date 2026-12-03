@@ -96,10 +96,13 @@ List view:
 
 ### Demo video
 
-`demo-video.mp4` (under 3 min, English voiceover) — dashboard walkthrough,
-Grid/List toggle, per-pool chart, Telegram alert format, and README tour.
-The video file is kept out of the repo; see the submission notes for the
-link.
+`demo-video.mp4` (2:01, 1280×720, English voiceover) — dashboard
+walkthrough, Grid/List toggle, per-pool chart, Telegram alert format, and
+README tour. Note: the chart frame is empty in the recording because the
+machine that recorded it had no internet access at the time — the chart
+itself is a live GeckoTerminal embed and loads when online. The video file
+is kept out of the repo; upload it (e.g. YouTube unlisted) and paste the
+link in the submission.
 
 ## Files
 

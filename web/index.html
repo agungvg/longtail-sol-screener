@@ -267,6 +267,20 @@
   .row-reasons ul { margin: 0 0 6px; padding-left: 17px; font-size: 0.88rem; color: #c6d2cb; }
   .row-reasons .row-meta { color: var(--faint); font-size: 0.8rem; margin: 0; }
 
+  /* ---------- per-pool GeckoTerminal chart (lazy-loaded) ---------- */
+  .chart-btn {
+    appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; margin-top: 10px; white-space: nowrap;
+  }
+  .chart-btn:hover { color: var(--text); border-color: var(--lime); }
+  .chart-wrap { margin-top: 12px; }
+  .chart-box { height: 320px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b0e13; }
+  .chart-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .chart-note { color: var(--muted); font-size: 0.85rem; padding: 12px; margin: 0; }
+  .row-reasons .chart-wrap { margin-top: 10px; }
+  @media (max-width: 860px) { .chart-box { height: 260px; } }
+
   /* ---------- scoring ---------- */
   .rules {
     background: linear-gradient(180deg, var(--panel-2), var(--panel));
@@ -456,14 +470,51 @@ document.querySelectorAll(".view-btn").forEach(b =>
   b.addEventListener("click", () => setView(b.dataset.view)));
 document.getElementById("alerts").addEventListener("click", e => {
   const btn = e.target.closest(".detail-btn");
-  if (!btn) return;
-  const row = btn.closest(".row");
-  const det = row.querySelector(".row-reasons");
-  const open = det.hidden;
-  det.hidden = !open;
-  btn.setAttribute("aria-expanded", String(open));
-  btn.textContent = open ? "Tutup ▲" : "Detail ▾";
+  if (btn) {
+    const row = btn.closest(".row");
+    const det = row.querySelector(".row-reasons");
+    const open = det.hidden;
+    det.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Tutup ▲" : "Detail ▾";
+    if (open) loadChart(row.querySelector(".chart-box"));
+    return;
+  }
+  const cbtn = e.target.closest(".chart-btn");
+  if (!cbtn) return;
+  const card = cbtn.closest(".card");
+  const wrap = card.querySelector(".chart-wrap");
+  const open = wrap.hidden;
+  wrap.hidden = !open;
+  cbtn.setAttribute("aria-expanded", String(open));
+  cbtn.textContent = open ? "Chart ▲" : "Chart ▾";
+  if (open) loadChart(card.querySelector(".chart-box"));
 });
+/* GeckoTerminal embed chart (docs: about.geckoterminal.com/embed-charts):
+   https://www.geckoterminal.com/solana/pools/{pool}?embed=1&info=0&swaps=0&light_chart=0&chart_type=price&resolution=15m
+   The iframe is only created when the user opens the chart, so the page stays light. */
+function embedUrl(a) {
+  if (!a.address) return "";
+  return "https://www.geckoterminal.com/solana/pools/" + encodeURIComponent(a.address) +
+    "?embed=1&info=0&swaps=0&light_chart=0&chart_type=price&resolution=15m";
+}
+function loadChart(box) {
+  if (!box || box.dataset.loaded) return;
+  const url = box.dataset.embed || "";
+  if (!url) {
+    box.innerHTML = '<p class="chart-note">Chart unavailable for this pool.</p>';
+  } else {
+    const f = document.createElement("iframe");
+    f.src = url;
+    f.title = "GeckoTerminal price chart";
+    f.setAttribute("frameborder", "0");
+    f.setAttribute("allow", "clipboard-write");
+    f.setAttribute("allowfullscreen", "");
+    f.loading = "lazy";
+    box.appendChild(f);
+  }
+  box.dataset.loaded = "1";
+}
 function renderFeed() {
   const box = document.getElementById("alerts");
   box.className = currentView === "list" ? "list" : "grid";
@@ -506,6 +557,8 @@ function renderCard(a) {
     '<ul class="reasons">' + reasons + "</ul>" +
     (flags ? '<div class="flags">⚠️ ' + flags + "</div>" : "") +
     '<a class="pool-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">View pool on GeckoTerminal ↗</a>' +
+    '<br><button type="button" class="chart-btn" aria-expanded="false">Chart ▾</button>' +
+    '<div class="chart-wrap" hidden><div class="chart-box" data-embed="' + esc(embedUrl(a)) + '"></div></div>' +
     "</div></article>";
 }
 function renderRow(a) {
@@ -530,7 +583,9 @@ function renderRow(a) {
       '<a class="row-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">↗ <span>GeckoTerminal</span></a>' +
     "</div>" +
     '<div class="row-reasons" hidden><ul>' + reasons + "</ul>" +
-    '<p class="row-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p></div>' +
+    '<p class="row-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p>' +
+    '<div class="chart-wrap"><div class="chart-box" data-embed="' + esc(embedUrl(a)) + '"></div></div>' +
+    '<p class="row-meta"><a href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">View chart on GeckoTerminal ↗</a></p></div>' +
     "</article>";
 }
 syncToggle();

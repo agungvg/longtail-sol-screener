@@ -9,6 +9,11 @@ interesting. **No trading, no auto-buy, no wallet — screening only.**
 Built for the **Long Tail hackathon (CoinGecko API × Superteam, AI Agents
 track)**. Submit by 15 Dec 2026 23:59 UTC. Team: [@agungvg](https://x.com/agungvg).
 
+Also entered in the **Analytics, Data & Media track** — see
+[Analytics: what happened next](#analytics-what-happened-next) below. The
+Analytics entry is the same dashboard plus a new outcomes-research feature
+built for that track; it is not a re-skin of the AI Agents entry.
+
 ## How it works
 
 1. **Poll** CoinGecko `GET /onchain/networks/solana/new_pools` every 5 min.
@@ -84,6 +89,47 @@ Live: https://longtail-sol-screener.vercel.app/
   the GeckoTerminal button is fully visible (it used to be clipped to a
   lone arrow).
 
+### Analytics — what happened next
+
+The dashboard is also a research tool: a **"What happened next"** outcomes
+section shows what actually happened to the pools this run watched, between
+first sight (Stage 1, 5-min window) and re-check (Stage 2, 15-min window,
+median 6.4 minutes later). It answers the question the alert feed cannot:
+*did the filter separate the pools that held up from the ones that died?*
+
+From the 30-minute smoke-test run (2026-12-03 08:20–08:47 UTC, 6 polls,
+120 pools seen, 154 decisions logged):
+
+- **Funnel:** 120 seen → 75 skipped at first sight → 45 watched →
+  34 re-checked → **17 alerted, 17 dropped**, 11 still watching.
+- **Reserve change, first sight → re-check (n=34, median −0.2%):**
+  4 pools collapsed over 80%, 1 down 50–80%, 15 down 0–50%, 6 unchanged,
+  8 grew.
+- **Alerted vs dropped at re-check (medians):** alerted pools held $2,808
+  reserve / $704 volume / 16 traders / +76.6% price change; dropped pools
+  held $1,492 / $390 / 12 / −24.8%. The filter separates — about 2× the
+  reserve and volume, and opposite price direction.
+- **Why the 17 dropped:** 6 hit a hard veto (reserve under $300, 15-min
+  change under −50%, reserve collapsed over 80% — one pool can trip
+  several), 11 scored below 60 with no veto.
+
+Every number is computed from `data/decisions.jsonl` by
+`compute_outcomes.py` (stdlib only), which writes `web/outcomes.json`;
+the dashboard renders that file. Recompute it any time with:
+
+```bash
+python3 compute_outcomes.py   # rewrites web/outcomes.json from the log
+```
+
+Honest limits, stated on the dashboard itself: this is a **minutes-later**
+outcome window, not a 7- or 30-day survival study — that needs a longer
+run. There is no by-DEX breakdown because the decision log does not record
+DEX per decision. Nothing is estimated or backfilled.
+
+Outcomes section:
+
+![Outcomes — what happened next](docs/screenshots/outcomes.png)
+
 ### Screenshots
 
 Grid view:
@@ -104,18 +150,58 @@ itself is a live GeckoTerminal embed and loads when online. The video file
 is kept out of the repo; upload it (e.g. YouTube unlisted) and paste the
 link in the submission.
 
+`demo-video-analytics.mp4` (Analytics track, kept out of git) — same
+dashboard, analytics-focused: the "What happened next" outcomes section,
+the funnel, the reserve-change buckets, and the alerted-vs-dropped
+comparison, with the honest limits stated on camera.
+
+## How CoinGecko API is used
+
+CoinGecko data is the core of the product — every number on the dashboard
+traces to it:
+
+- `GET /onchain/networks/solana/new_pools` — the feed of brand-new Solana
+  pools, polled every 5 minutes.
+- `GET /onchain/networks/solana/pools/{address}` — pool detail for the
+  Stage-2 re-check (reserve, volume, buys/sells, traders, price change).
+- Every score, every alert reason, every outcomes figure is computed from
+  those two endpoints. The dashboard itself never calls CoinGecko from the
+  browser; it renders snapshots the screener wrote. Data is attributed
+  wherever it is shown ("Data: CoinGecko Pro API (Analyst plan)").
+
+## How Solana is used
+
+The product screens **Solana onchain data**: brand-new Solana pools on
+Raydium / PumpSwap / Pump.fun / Meteora, discovered through CoinGecko's
+Solana onchain endpoints. No wallet connection, no transaction, no
+trading — it is a read-only research and monitoring tool over Solana
+pool data.
+
+## What was built from 1 Dec 2026
+
+The whole screener was built 1–3 Dec 2026 during the hackathon window:
+polling + two-stage scoring + Telegram alerts + dashboard (Grid/List
+views, score gauges, buy/sell split bars, per-pool GeckoTerminal charts).
+The **Analytics-track feature** — the "What happened next" outcomes
+section (`compute_outcomes.py` + `web/outcomes.json` + dashboard section)
+— was built 3 Dec 2026 for the Analytics, Data & Media track.
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `BUILD-BRIEF.md` | Scoring model, thresholds, calibration, design decisions |
 | `screener.py` | Poller + scorer + state (`data/store.json`, `data/decisions.jsonl`) |
+| `compute_outcomes.py` | Outcomes snapshot: `data/decisions.jsonl` → `web/outcomes.json` |
 | `telegram.py` | Telegram message format + Bot API sender (dry-run by default) |
 | `web/index.html` | Dashboard (static) |
 | `web/alerts.json` | Dashboard data snapshot, written by the screener |
+| `web/outcomes.json` | Outcomes data snapshot, written by `compute_outcomes.py` |
 | `docs/screenshots/grid.png` | Dashboard screenshot — Grid view |
 | `docs/screenshots/list.png` | Dashboard screenshot — List view |
+| `docs/screenshots/outcomes.png` | Dashboard screenshot — Outcomes section |
 | `demo-video.mp4` | Demo video, under 3 min (kept out of git) |
+| `demo-video-analytics.mp4` | Analytics demo video, under 3 min (kept out of git) |
 | `REPORT.md` | Build report: calibration, smoke test, blockers |
 | `.env.example` | Placeholder env vars only — no real keys |
 

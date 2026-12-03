@@ -1,0 +1,66 @@
+{
+  "run": {
+    "started_at": "2026-12-03T08:20:54.214226+00:00",
+    "ended_at": "2026-12-03T08:47:49.510094+00:00",
+    "polls": 6,
+    "decisions_logged": 154
+  },
+  "funnel": {
+    "seen": 120,
+    "skipped_first_sight": 75,
+    "watched": 45,
+    "rechecked": 34,
+    "alerted": 17,
+    "dropped": 17,
+    "still_watching": 11
+  },
+  "recheck": {
+    "n": 34,
+    "median_age_min": 6.4,
+    "age_range_min": [
+      5.7,
+      11.7
+    ]
+  },
+  "reserve_change_first_sight_to_recheck_pct": {
+    "n": 34,
+    "median": -0.2,
+    "mean": -12.5,
+    "min": -100.0,
+    "max": 115.8,
+    "buckets": {
+      "collapsed_over_80": 4,
+      "down_50_to_80": 1,
+      "down_0_to_50": 15,
+      "unchanged": 6,
+      "up": 8
+    }
+  },
+  "alerted_vs_dropped_at_recheck": {
+    "alerted": {
+      "n": 17,
+      "median_reserve_usd": 2808.2,
+      "median_volume_usd": 703.7,
+      "median_traders": 16,
+      "median_chg_pct": 76.6
+    },
+    "dropped": {
+      "n": 17,
+      "median_reserve_usd": 1492.3,
+      "median_volume_usd": 389.6,
+      "median_traders": 12,
+      "median_chg_pct": -24.8
+    }
+  },
+  "dropped_why": {
+    "vetoed": 6,
+    "low_score_no_veto": 11,
+    "veto_kinds": {
+      "reserve_under_300": 5,
+      "m15_change_under_minus_50": 6,
+      "reserve_collapsed_over_80": 4
+    }
+  },
+  "method": "All numbers are computed from the screener's own decision log (data/decisions.jsonl) for the 30-minute smoke-test run on 2026-12-03 08:20-08:47 UTC (6 polls). 'First sight' is the Stage-1 score on the 5-minute window; 're-check' is the Stage-2 score on the 15-minute window, a median of 6.4 minutes later. This is a minutes-later outcome window, NOT a 7- or 30-day survival study \u2014 that needs a longer run. No by-DEX breakdown: the log does not record DEX per decision.",
+  "source": "Source: data/decisions.jsonl + web/alerts.json (recompute: python3 compute_outcomes.py)"
+}

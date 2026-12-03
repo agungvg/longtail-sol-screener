@@ -302,8 +302,45 @@
   footer { color: var(--faint); font-size: 0.85rem; padding: 10px 0 32px; border-top: 1px solid var(--line-soft); }
   footer .wrap { padding-top: 18px; }
 
+  /* ---------- outcomes: what happened next ---------- */
+  .outcomes {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; margin: 26px 0;
+  }
+  .outcomes h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .outcomes p { color: var(--muted); font-size: 0.92rem; }
+  .outcomes p.lede { color: var(--text); font-size: 0.98rem; }
+  .outcomes p.lede b { color: var(--lime-bright); }
+  .funnel { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 16px 0 4px; }
+  .fstep { flex: 1 1 110px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(0, 0, 0, 0.22); text-align: center; }
+  .fstep b { display: block; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .fstep span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .fstep.hot b { color: var(--lime-bright); }
+  .fstep.cold b { color: #e07856; }
+  .farrow { align-self: center; color: var(--faint); font-weight: 700; }
+  .ocols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 6px; }
+  .ocol h3 { margin: 0 0 10px; font-size: 0.95rem; }
+  .ocol h3 span { color: var(--faint); font-weight: 400; font-size: 0.82rem; }
+  .obucket { display: grid; grid-template-columns: 150px 1fr 34px; align-items: center; gap: 8px; margin: 7px 0; font-size: 0.86rem; }
+  .obucket .olabel { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .obar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+  .obar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--purple)); }
+  .obar i.bad { background: linear-gradient(90deg, #7a3b2e, #e07856); }
+  .obar i.flat { background: rgba(255, 255, 255, 0.25); }
+  .obucket b { text-align: right; }
+  .outcomes table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 6px 0; }
+  .outcomes td, .outcomes th { border-bottom: 1px solid var(--line-soft); padding: 8px 4px; text-align: left; vertical-align: top; }
+  .outcomes th { color: var(--faint); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .outcomes td:first-child { font-weight: 600; }
+  .outcomes td:nth-child(2) { color: var(--lime-bright); font-weight: 700; }
+  .otake { border-left: 3px solid var(--lime); padding: 2px 0 2px 12px; margin: 14px 0 4px; color: var(--text); font-size: 0.95rem; }
+  .omethod { font-size: 0.82rem; color: var(--faint); margin-top: 12px; }
+
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }
+    .ocols { grid-template-columns: 1fr; }
+    .obucket { grid-template-columns: 120px 1fr 30px; }
     .stages { grid-template-columns: 1fr; }
     .row { grid-template-columns: 44px 1fr auto; row-gap: 8px; }
     .row-score { grid-column: 1; grid-row: 1; }
@@ -389,6 +426,14 @@
     </div>
     <div id="alerts" class="grid"></div>
 
+    <section class="outcomes" id="outcomes">
+      <h2>What happened next</h2>
+      <p>Outcomes, not opinions: what actually happened to the pools this run
+      watched, between first sight and re-check. Every number below is computed
+      from the screener's own decision log — no estimates, no backtest.</p>
+      <div id="outcomes-body"><p>Loading outcomes…</p></div>
+    </section>
+
     <section class="rules">
       <h2>How scoring works</h2>
       <p>Every new Solana pool is scored 0–100 from live CoinGecko data.</p>
@@ -444,6 +489,59 @@ fetch("alerts.json").then(r => r.json()).then(d => {
   renderFeed();
 }).catch(() => {
   document.getElementById("meta").textContent = "Could not load alerts.json.";
+});
+fetch("outcomes.json").then(r => r.json()).then(o => {
+  const f = o.funnel || {}, rc = o.reserve_change_first_sight_to_recheck_pct || {},
+    b = rc.buckets || {}, vs = o.alerted_vs_dropped_at_recheck || {},
+    dw = o.dropped_why || {}, vk = dw.veto_kinds || {};
+  const a = vs.alerted || {}, d = vs.dropped || {};
+  const bar = (label, n, cls) =>
+    '<div class="obucket"><span class="olabel">' + label + '</span>' +
+    '<div class="obar"><i class="' + (cls || "") + '" style="width:' +
+    Math.round(100 * n / Math.max(1, rc.n)) + '%"></i></div><b>' + n + '</b></div>';
+  const money = x => x === null || x === undefined ? "—" : "$" + fmt(x);
+  document.getElementById("outcomes-body").innerHTML =
+    '<p class="lede">Of <b>' + f.seen + ' pools</b> seen in this run, ' +
+    f.watched + ' made the watchlist and ' + f.rechecked + ' were re-checked ' +
+    'a median of ' + (o.recheck.median_age_min ?? "—") + ' minutes later: ' +
+    '<b>' + f.alerted + ' alerted</b>, ' + f.dropped + ' dropped, ' +
+    (f.still_watching ?? 0) + ' still watching when the run ended.</p>' +
+    '<div class="funnel">' +
+    '<div class="fstep"><b>' + f.seen + '</b><span>seen</span></div><div class="farrow">→</div>' +
+    '<div class="fstep"><b>' + f.skipped_first_sight + '</b><span>skipped at first sight</span></div><div class="farrow">→</div>' +
+    '<div class="fstep"><b>' + f.watched + '</b><span>watched</span></div><div class="farrow">→</div>' +
+    '<div class="fstep"><b>' + f.rechecked + '</b><span>re-checked</span></div><div class="farrow">→</div>' +
+    '<div class="fstep hot"><b>' + f.alerted + '</b><span>alerted</span></div><div class="farrow">→</div>' +
+    '<div class="fstep cold"><b>' + f.dropped + '</b><span>dropped</span></div>' +
+    '</div>' +
+    '<div class="ocols"><div class="ocol"><h3>Reserve change, first sight → re-check <span>n=' + rc.n + ', median ' + (rc.median ?? "—") + '%</span></h3>' +
+    bar("Collapsed &gt;80%", b.collapsed_over_80 || 0, "bad") +
+    bar("Down 50–80%", b.down_50_to_80 || 0, "bad") +
+    bar("Down 0–50%", b.down_0_to_50 || 0, "") +
+    bar("Unchanged", b.unchanged || 0, "flat") +
+    bar("Grew", b.up || 0, "") +
+    '</div><div class="ocol"><h3>Alerted vs dropped, at re-check <span>medians</span></h3>' +
+    '<table><tr><th></th><th>Alerted (n=' + (a.n ?? 0) + ')</th><th>Dropped (n=' + (d.n ?? 0) + ')</th></tr>' +
+    '<tr><td>Reserve</td><td>' + money(a.median_reserve_usd) + '</td><td>' + money(d.median_reserve_usd) + '</td></tr>' +
+    '<tr><td>Volume (window)</td><td>' + money(a.median_volume_usd) + '</td><td>' + money(d.median_volume_usd) + '</td></tr>' +
+    '<tr><td>Traders</td><td>' + fmt(a.median_traders) + '</td><td>' + fmt(d.median_traders) + '</td></tr>' +
+    '<tr><td>Price change (15m)</td><td>+' + (a.median_chg_pct ?? "—") + '%</td><td>' + (d.median_chg_pct ?? "—") + '%</td></tr>' +
+    '</table></div></div>' +
+    '<p>Why the ' + f.dropped + ' dropped: <b>' + dw.vetoed + ' hit a hard veto</b> ' +
+    '(reserve under $300 ×' + (vk.reserve_under_300 || 0) + ', 15-min change under −50% ×' +
+    (vk.m15_change_under_minus_50 || 0) + ', reserve collapsed over 80% ×' +
+    (vk.reserve_collapsed_over_80 || 0) + ' — one pool can trip several vetoes) and ' +
+    '<b>' + dw.low_score_no_veto + ' scored below 60</b> with no veto.</p>' +
+    '<p class="otake">The filter separates: alerted pools held about 2× the reserve ' +
+    'and volume of dropped ones at re-check, and their median price move was ' +
+    '+' + (a.median_chg_pct ?? "?") + '% against ' + (d.median_chg_pct ?? "?") +
+    '% for the dropped. Most new pools fade within minutes — 4 of the 34 ' +
+    're-checked had already lost over 80% of their reserve.</p>' +
+    '<p class="omethod">' + esc(o.method || "") + ' ' +
+    esc(o.source || "") + '.</p>';
+}).catch(() => {
+  document.getElementById("outcomes-body").innerHTML =
+    "<p>Outcomes data (outcomes.json) could not be loaded.</p>";
 });
 /* ---------- view toggle: Kotak (grid) / Baris (list) ---------- */
 let currentAlerts = [];

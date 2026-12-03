@@ -214,6 +214,57 @@
     border-radius: var(--radius); padding: 26px; text-align: center; grid-column: 1 / -1;
   }
 
+  /* ---------- view toggle ---------- */
+  .view-toggle {
+    margin-left: auto; display: inline-flex;
+    border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    background: var(--panel); flex: 0 0 auto;
+  }
+  .view-btn {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    padding: 7px 14px; white-space: nowrap;
+  }
+  .view-btn:hover { color: var(--text); }
+  .view-btn.active { background: var(--lime); color: #0b0f13; }
+  .view-btn + .view-btn { border-left: 1px solid var(--line); }
+
+  /* ---------- alert list (Baris) ---------- */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: grid; align-items: center; gap: 6px 14px;
+    grid-template-columns: 52px minmax(190px, 1.6fr) repeat(4, minmax(60px, 0.6fr)) 168px 132px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+    transition: border-color 0.18s ease;
+  }
+  .row:hover { border-color: rgba(141, 198, 63, 0.5); }
+  .row-score { text-align: center; }
+  .row-score b { display: block; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; }
+  .row-score span { font-size: 0.62rem; color: var(--faint); font-weight: 700; letter-spacing: 0.12em; }
+  .row-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-width: 0; }
+  .row-name h3 { margin: 0; font-size: 0.98rem; overflow-wrap: anywhere; }
+  .row-name .chg { margin-left: auto; }
+  .row-name .row-flags { flex-basis: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-name .row-flags .flag { margin: 1px 3px 1px 0; font-size: 0.68rem; padding: 0 6px; }
+  .row-metrics { display: contents; }
+  .rm span { display: block; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+  .rm b { display: block; font-size: 0.88rem; white-space: nowrap; }
+  .row-split { min-width: 0; }
+  .row-split .split { margin-bottom: 0; }
+  .row-split .split-labels { font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .detail-btn {
+    appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .detail-btn:hover { color: var(--text); border-color: var(--lime); }
+  .row-link { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+  .row-reasons { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); padding-top: 8px; }
+  .row-reasons ul { margin: 0 0 6px; padding-left: 17px; font-size: 0.88rem; color: #c6d2cb; }
+  .row-reasons .row-meta { color: var(--faint); font-size: 0.8rem; margin: 0; }
+
   /* ---------- scoring ---------- */
   .rules {
     background: linear-gradient(180deg, var(--panel-2), var(--panel));
@@ -238,6 +289,13 @@
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }
     .stages { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 44px 1fr auto; row-gap: 8px; }
+    .row-score { grid-column: 1; grid-row: 1; }
+    .row-name { grid-column: 2; grid-row: 1; }
+    .row-actions { grid-column: 3; grid-row: 1; }
+    .row-metrics { display: flex; flex-wrap: wrap; gap: 2px 16px; grid-column: 1 / -1; }
+    .row-split { grid-column: 1 / -1; }
+    .row-link span { display: none; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 30px; }
@@ -307,6 +365,10 @@
     <div class="section-head">
       <h2>Alert feed</h2>
       <p>Only pools that passed the Stage-2 bar. Most new pools are noise — these are the exceptions.</p>
+      <div class="view-toggle" role="group" aria-label="Tampilan alert">
+        <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">▦ Kotak</button>
+        <button type="button" class="view-btn" data-view="list" aria-pressed="false">☰ Baris</button>
+      </div>
     </div>
     <div id="alerts" class="grid"></div>
 
@@ -361,41 +423,114 @@ fetch("alerts.json").then(r => r.json()).then(d => {
       'pools are noise.</div>';
     return;
   }
-  box.innerHTML = d.alerts.map(a => {
-    const reasons = (a.reasons || []).map(r => "<li>" + esc(r) + "</li>").join("");
-    const flags = (a.flags || []).map(f => '<span class="flag">' + esc(f) + "</span>").join("");
-    const total = (a.buys || 0) + (a.sells || 0);
-    const buyPct = total ? Math.round((a.buys / total) * 100) : 0;
-    const chg = a.chg_pct || 0;
-    const circ = 188.5;
-    const off = (circ * (1 - (a.score || 0) / 100)).toFixed(1);
-    return '<article class="card">' +
-      '<div class="score-rail"><div class="gauge">' +
-        '<svg viewBox="0 0 76 76"><circle class="g-bg" cx="38" cy="38" r="30"/>' +
-        '<circle class="g-fg" cx="38" cy="38" r="30" stroke-dasharray="' + circ + '" stroke-dashoffset="' + off + '"/></svg>' +
-        '<div class="g-num">' + a.score + '<small>/100</small></div>' +
-      '</div><span class="score-label">SCORE</span></div>' +
-      '<div class="card-body">' +
-      '<div class="card-top"><h2>' + esc(a.name || a.address) + '</h2>' +
-      '<span class="dex">' + esc(a.dex || "") + '</span>' +
-      '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg + '%</span></div>' +
-      '<p class="card-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p>' +
-      '<div class="metrics">' +
-        metric("FDV", "$" + fmt(a.fdv_usd)) +
-        metric("Reserve", "$" + fmt(a.reserve_usd)) +
-        metric("Volume", "$" + fmt(a.volume_usd)) +
-        metric("Traders", fmt(a.traders)) +
-      '</div>' +
-      '<div class="split"><div class="split-bar"><span class="buy" style="width:' + buyPct + '%"></span><span class="sell"></span></div>' +
-      '<div class="split-labels"><span><b>' + a.buys + ' buys</b></span><span>' + buyPct + '% buy share</span><span class="sell-n">' + a.sells + ' sells</span></div></div>' +
-      '<ul class="reasons">' + reasons + "</ul>" +
-      (flags ? '<div class="flags">⚠️ ' + flags + "</div>" : "") +
-      '<a class="pool-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">View pool on GeckoTerminal ↗</a>' +
-      "</div></article>";
-  }).join("");
+  currentAlerts = d.alerts;
+  renderFeed();
 }).catch(() => {
   document.getElementById("meta").textContent = "Could not load alerts.json.";
 });
+/* ---------- view toggle: Kotak (grid) / Baris (list) ---------- */
+let currentAlerts = [];
+let currentView = "grid";
+try {
+  const saved = localStorage.getItem("longtail-view");
+  if (saved === "grid" || saved === "list") currentView = saved;
+} catch (e) { /* private mode: fall back to grid */ }
+function syncToggle() {
+  document.querySelectorAll(".view-btn").forEach(b => {
+    const on = b.dataset.view === currentView;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
+function setView(view) {
+  if (view !== "grid" && view !== "list") return;
+  currentView = view;
+  try { localStorage.setItem("longtail-view", view); } catch (e) { /* ignore */ }
+  syncToggle();
+  renderFeed();
+}
+document.querySelectorAll(".view-btn").forEach(b =>
+  b.addEventListener("click", () => setView(b.dataset.view)));
+document.getElementById("alerts").addEventListener("click", e => {
+  const btn = e.target.closest(".detail-btn");
+  if (!btn) return;
+  const row = btn.closest(".row");
+  const det = row.querySelector(".row-reasons");
+  const open = det.hidden;
+  det.hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = open ? "Tutup ▲" : "Detail ▾";
+});
+function renderFeed() {
+  const box = document.getElementById("alerts");
+  box.className = currentView === "list" ? "list" : "grid";
+  box.innerHTML = currentAlerts.map(currentView === "list" ? renderRow : renderCard).join("");
+}
+function splitParts(a, compact) {
+  const total = (a.buys || 0) + (a.sells || 0);
+  const buyPct = total ? Math.round((a.buys / total) * 100) : 0;
+  if (compact) {
+    return '<div class="split-bar"><span class="buy" style="width:' + buyPct + '%"></span><span class="sell"></span></div>' +
+      '<div class="split-labels"><span><b>' + a.buys + 'B</b> · ' + buyPct + '% · <span class="sell-n">' + a.sells + 'S</span></span></div>';
+  }
+  return '<div class="split-bar"><span class="buy" style="width:' + buyPct + '%"></span><span class="sell"></span></div>' +
+    '<div class="split-labels"><span><b>' + a.buys + ' buys</b></span><span>' + buyPct + '% buy share</span><span class="sell-n">' + a.sells + ' sells</span></div>';
+}
+function renderCard(a) {
+  const reasons = (a.reasons || []).map(r => "<li>" + esc(r) + "</li>").join("");
+  const flags = (a.flags || []).map(f => '<span class="flag">' + esc(f) + "</span>").join("");
+  const chg = a.chg_pct || 0;
+  const circ = 188.5;
+  const off = (circ * (1 - (a.score || 0) / 100)).toFixed(1);
+  return '<article class="card">' +
+    '<div class="score-rail"><div class="gauge">' +
+      '<svg viewBox="0 0 76 76"><circle class="g-bg" cx="38" cy="38" r="30"/>' +
+      '<circle class="g-fg" cx="38" cy="38" r="30" stroke-dasharray="' + circ + '" stroke-dashoffset="' + off + '"/></svg>' +
+      '<div class="g-num">' + a.score + '<small>/100</small></div>' +
+    '</div><span class="score-label">SCORE</span></div>' +
+    '<div class="card-body">' +
+    '<div class="card-top"><h2>' + esc(a.name || a.address) + '</h2>' +
+    '<span class="dex">' + esc(a.dex || "") + '</span>' +
+    '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg + '%</span></div>' +
+    '<p class="card-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p>' +
+    '<div class="metrics">' +
+      metric("FDV", "$" + fmt(a.fdv_usd)) +
+      metric("Reserve", "$" + fmt(a.reserve_usd)) +
+      metric("Volume", "$" + fmt(a.volume_usd)) +
+      metric("Traders", fmt(a.traders)) +
+    '</div>' +
+    '<div class="split">' + splitParts(a) + '</div>' +
+    '<ul class="reasons">' + reasons + "</ul>" +
+    (flags ? '<div class="flags">⚠️ ' + flags + "</div>" : "") +
+    '<a class="pool-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">View pool on GeckoTerminal ↗</a>' +
+    "</div></article>";
+}
+function renderRow(a) {
+  const reasons = (a.reasons || []).map(r => "<li>" + esc(r) + "</li>").join("");
+  const flags = (a.flags || []).map(f => '<span class="flag">' + esc(f) + "</span>").join("");
+  const chg = a.chg_pct || 0;
+  return '<article class="row">' +
+    '<div class="row-score"><b>' + a.score + '</b><span>/100</span></div>' +
+    '<div class="row-name"><h3>' + esc(a.name || a.address) + '</h3>' +
+    '<span class="dex">' + esc(a.dex || "") + '</span>' +
+    '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg + '%</span>' +
+    (flags ? '<div class="row-flags">⚠️ ' + flags + "</div>" : "") + "</div>" +
+    '<div class="row-metrics">' +
+      '<div class="rm"><span>FDV</span><b>$' + fmt(a.fdv_usd) + '</b></div>' +
+      '<div class="rm"><span>Reserve</span><b>$' + fmt(a.reserve_usd) + '</b></div>' +
+      '<div class="rm"><span>Volume</span><b>$' + fmt(a.volume_usd) + '</b></div>' +
+      '<div class="rm"><span>Traders</span><b>' + fmt(a.traders) + '</b></div>' +
+    "</div>" +
+    '<div class="row-split"><div class="split">' + splitParts(a, true) + "</div></div>" +
+    '<div class="row-actions">' +
+      '<button type="button" class="detail-btn" aria-expanded="false">Detail ▾</button>' +
+      '<a class="row-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">↗ <span>GeckoTerminal</span></a>' +
+    "</div>" +
+    '<div class="row-reasons" hidden><ul>' + reasons + "</ul>" +
+    '<p class="row-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p></div>' +
+    "</article>";
+}
+syncToggle();
 function stat(n, label, sub) { return '<div class="stat"><b>' + n + "</b><span>" + label + "</span><em>" + sub + "</em></div>"; }
 function metric(label, value) { return '<div class="metric"><span>' + label + "</span><b>" + value + "</b></div>"; }
 function fmt(x) { return (x === null || x === undefined) ? "—" : Number(x).toLocaleString(undefined, {maximumFractionDigits: 0}); }

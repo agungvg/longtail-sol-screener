@@ -49,15 +49,29 @@ Python 3.10+, stdlib only — no dependencies to install.
 | Variable | Required | What it is |
 |---|---|---|
 | `COINGECKO_API_KEY` | yes (unless `--helper`) | CoinGecko Pro API key (Analyst plan). Header `x-cg-pro-api-key`. |
-| `TELEGRAM_BOT_TOKEN` | only to send live | Telegram bot token from @BotFather. |
-| `TELEGRAM_CHAT_ID` | only to send live | Chat/channel ID that receives the alerts. |
+| `TELEGRAM_BOT_TOKEN` | only to send live (legacy) | Telegram bot token from @BotFather. Not needed when `--telegram-helper` is used. |
+| `TELEGRAM_CHAT_ID` | only to send live | Chat/channel ID that receives the alerts (462201993 for Lyso). |
 
 Without the Telegram vars the screener runs in **dry-run** mode: it prints
 the exact message it would send and sends nothing. Pass
-`--send-telegram` to send live (refuses if the vars are missing).
+`--send-telegram` to send live (refuses if the chat id is missing).
 
 `--helper PATH` runs against a local CoinGecko connector helper instead of
 the env key (used for local development where the key lives in a vault).
+`--telegram-helper PATH` does the same for Telegram: sends go through the
+vault-backed connector helper (`custom.telegram-longtail`), so the bot
+token never enters env, files, or logs. The live cron uses both helpers.
+
+## Live alerting
+
+A cron runs every 5 minutes (see `TELEGRAM-CRON.md`):
+
+```bash
+cd ~/workspace/hackenproof/long-tail/screener
+TELEGRAM_CHAT_ID=462201993 python3 screener.py --once --send-telegram \
+  --helper ~/workspace/custom-connectors/custom.coingecko/bin/coingecko.py \
+  --telegram-helper ~/workspace/custom-connectors/custom.telegram-longtail/bin/telegram_longtail.py
+```
 
 ## Dashboard
 

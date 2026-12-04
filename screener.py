@@ -9,7 +9,8 @@ pool still passes. No trading, no wallet, no signing — screening only.
 Usage:
   python3 screener.py --once [--dry-run-telegram] [--helper PATH]
   python3 screener.py --run --interval 300 --duration 1800 [--helper PATH]
-  python3 screener.py --once --send-telegram   # needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+  python3 screener.py --once --send-telegram   # needs TELEGRAM_CHAT_ID +
+  #   --telegram-helper <path> (vault token; no TELEGRAM_BOT_TOKEN in env)
 
 Auth (pick one):
   * COINGECKO_API_KEY env var (normal use; key never logged or committed).
@@ -245,7 +246,7 @@ def write_dashboard_snapshot(store):
 
 
 # --- one poll -----------------------------------------------------------------
-def poll_once(client, store, send_telegram):
+def poll_once(client, store, send_telegram, telegram_helper=None):
     from telegram import format_alert_message, send_telegram_message
 
     now = datetime.now(timezone.utc)
@@ -305,7 +306,7 @@ def poll_once(client, store, send_telegram):
                           "reason": "first sight already >= 5 min old"})
             if decision == "alert":
                 make_alert(store, entry, attrs, score, breakdown, stats, flags,
-                           now, send_telegram)
+                           now, send_telegram, telegram_helper)
             else:
                 entry["status"] = "dropped"
         else:
@@ -356,7 +357,7 @@ def poll_once(client, store, send_telegram):
                       "reason": f"re-check at age {age:.1f} min"})
         if decision == "alert":
             make_alert(store, entry, attrs, score, breakdown, stats, flags,
-                       now, send_telegram)
+                       now, send_telegram, telegram_helper)
             alerts_this_poll += 1
         else:
             entry["status"] = "dropped"
@@ -383,7 +384,8 @@ def poll_once(client, store, send_telegram):
     return {"new": new_count, "alerts": alerts_this_poll, "rate_limited": False}
 
 
-def make_alert(store, entry, attrs, score, breakdown, stats, flags, now, send_telegram):
+def make_alert(store, entry, attrs, score, breakdown, stats, flags, now,
+               send_telegram, telegram_helper=None):
     from telegram import format_alert_message, send_telegram_message
 
     entry["status"] = "alerted"
@@ -410,8 +412,8 @@ def make_alert(store, entry, attrs, score, breakdown, stats, flags, now, send_te
     store["alerts"].append(alert)
     msg = format_alert_message(alert)
     if send_telegram:
-        ok, err = send_telegram_message(msg)
-        print(f"[telegram] send {'OK' if ok else 'FAILED: ' + str(err)}")
+        ok, err, mid = send_telegram_message(msg, helper_path=telegram_helper)
+        print(f"[telegram] send {'OK message_id=' + str(mid) if ok else 'FAILED: ' + str(err)}")
     else:
         print("[telegram dry-run] would send:\n" + msg)
     return alert
@@ -424,8 +426,12 @@ def main(argv=None):
     ap.add_argument("--interval", type=int, default=300, help="seconds between polls")
     ap.add_argument("--duration", type=int, default=1800, help="total run seconds")
     ap.add_argument("--helper", help="path to CoinGecko connector helper (vault key)")
+    ap.add_argument("--telegram-helper",
+                    help="path to Telegram connector helper (vault token; "
+                         "no TELEGRAM_BOT_TOKEN in env needed)")
     ap.add_argument("--send-telegram", action="store_true",
-                    help="actually send Telegram alerts (needs env token + chat id)")
+                    help="actually send Telegram alerts (needs TELEGRAM_CHAT_ID "
+                         "in env + --telegram-helper or TELEGRAM_BOT_TOKEN)")
     args = ap.parse_args(argv)
 
     if not args.once and not args.run:
@@ -437,13 +443,15 @@ def main(argv=None):
     store = load_store()
 
     if args.once:
-        poll_once(client, store, send_telegram=args.send_telegram)
+        poll_once(client, store, send_telegram=args.send_telegram,
+                  telegram_helper=args.telegram_helper)
         return 0
 
     deadline = time.time() + args.duration
     while True:
         try:
-            poll_once(client, store, send_telegram=args.send_telegram)
+            poll_once(client, store, send_telegram=args.send_telegram,
+                      telegram_helper=args.telegram_helper)
         except Exception as e:
             print(f"[error] poll failed: {e}")
         if time.time() + args.interval > deadline:

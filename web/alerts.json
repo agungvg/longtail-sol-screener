@@ -1,15 +1,150 @@
 {
-  "generated_at": "2026-12-03T08:47:49.510094+00:00",
+  "generated_at": "2026-12-04T02:14:23.648056+00:00",
   "sol_usd": 66.92,
-  "polls": 6,
+  "polls": 9,
   "counts": {
-    "seen": 120,
-    "watching": 11,
-    "alerted": 17,
-    "dropped": 17,
-    "expired": 0
+    "seen": 172,
+    "watching": 15,
+    "alerted": 21,
+    "dropped": 21,
+    "expired": 11
   },
   "alerts": [
+    {
+      "address": "6XNVYeeh66ZT1ANPo1ch9q4WTgq5VLZTRaZsBfDeE4L3",
+      "name": "QI / SOL",
+      "dex": "pumpswap",
+      "created_at": "2026-12-04T02:07:25Z",
+      "alerted_at": "2026-12-04T02:14:23.648056+00:00",
+      "score": 100,
+      "breakdown": {
+        "liquidity": 25,
+        "traction": 20,
+        "buy_pressure": 20,
+        "volume": 20,
+        "momentum": 15
+      },
+      "fdv_usd": 18122.21452,
+      "reserve_usd": 31357.2869,
+      "volume_usd": 9914.0275915015,
+      "buys": 377,
+      "sells": 64,
+      "traders": 423,
+      "chg_pct": 21.262,
+      "buy_share": 0.855,
+      "flags": [
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $31,357 \u2014 real money in the pool",
+        "423 unique traders, 377 buys vs 64 sells (86% buys)",
+        "Volume $9,914 in the window, price +21.3%",
+        "Risk flags: SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/6XNVYeeh66ZT1ANPo1ch9q4WTgq5VLZTRaZsBfDeE4L3"
+    },
+    {
+      "address": "CE6g8kyjqByVmscjnGCmsHsh6H64ZPTcQEM3BgcoYjGN",
+      "name": "Buttcoin / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:07:18Z",
+      "alerted_at": "2026-12-04T02:14:23.648056+00:00",
+      "score": 80,
+      "breakdown": {
+        "liquidity": 25,
+        "traction": 14,
+        "buy_pressure": 12,
+        "volume": 14,
+        "momentum": 15
+      },
+      "fdv_usd": 18917.494368,
+      "reserve_usd": 7011.0539,
+      "volume_usd": 742.5392092458,
+      "buys": 84,
+      "sells": 62,
+      "traders": 12,
+      "chg_pct": 391.677,
+      "buy_share": 0.575,
+      "flags": [
+        "SHARP_PUMP",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $7,011 \u2014 real money in the pool",
+        "12 unique traders, 84 buys vs 62 sells (57% buys)",
+        "Volume $743 in the window, price +391.7%",
+        "Risk flags: SHARP_PUMP, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/CE6g8kyjqByVmscjnGCmsHsh6H64ZPTcQEM3BgcoYjGN"
+    },
+    {
+      "address": "AQjSoBNgMFig3BzZrKRD1wBsj4RCZaBJYaPA8rLyKSkv",
+      "name": "Moron / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:07:17Z",
+      "alerted_at": "2026-12-04T02:14:23.648056+00:00",
+      "score": 61,
+      "breakdown": {
+        "liquidity": 12,
+        "traction": 20,
+        "buy_pressure": 6,
+        "volume": 20,
+        "momentum": 3
+      },
+      "fdv_usd": 1955.058185,
+      "reserve_usd": 1550.219,
+      "volume_usd": 8817.9805536023,
+      "buys": 170,
+      "sells": 150,
+      "traders": 221,
+      "chg_pct": -12.543,
+      "buy_share": 0.531,
+      "flags": [
+        "MICRO_FDV",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $1,550 \u2014 modest but present",
+        "221 unique traders, 170 buys vs 150 sells (53% buys)",
+        "Volume $8,818 in the window, price -12.5%",
+        "Risk flags: MICRO_FDV, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/AQjSoBNgMFig3BzZrKRD1wBsj4RCZaBJYaPA8rLyKSkv"
+    },
+    {
+      "address": "GrMTsJ9Cb1Zc28UJF1zdqcXtRqxcMcCBKsWtYmFbZQ8s",
+      "name": "CHAROC / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:07:13Z",
+      "alerted_at": "2026-12-04T02:14:23.648056+00:00",
+      "score": 75,
+      "breakdown": {
+        "liquidity": 18,
+        "traction": 14,
+        "buy_pressure": 20,
+        "volume": 8,
+        "momentum": 15
+      },
+      "fdv_usd": 6413.777302,
+      "reserve_usd": 2535.0357,
+      "volume_usd": 170.0494711698,
+      "buys": 39,
+      "sells": 7,
+      "traders": 10,
+      "chg_pct": 66.535,
+      "buy_share": 0.848,
+      "flags": [
+        "SHARP_PUMP",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $2,535 \u2014 real money in the pool",
+        "10 unique traders, 39 buys vs 7 sells (85% buys)",
+        "Volume $170 in the window, price +66.5%",
+        "Risk flags: SHARP_PUMP, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/GrMTsJ9Cb1Zc28UJF1zdqcXtRqxcMcCBKsWtYmFbZQ8s"
+    },
     {
       "address": "4sBEwQvFv6TvwqLF3QcZ5CWey8rMCLeNeN8kk54sC6qq",
       "name": "PENDINK / SOL",

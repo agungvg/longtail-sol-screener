@@ -3,11 +3,17 @@
 
 Default is dry-run: format_alert_message() builds the exact message and the
 screener prints it. A live send happens only when the caller passes
-send_telegram=True AND TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID are set in the
-environment. Tokens are never hardcoded and never logged.
+send_telegram=True AND TELEGRAM_CHAT_ID is set in the environment, plus
+one of:
+  * helper_path — path to the vault-backed connector helper
+    (custom.telegram-longtail/bin/telegram_longtail.py). The bot token lives
+    only in the Secure Vault and reaches requests as a surrogate; it never
+    enters env, files, args or logs. This is the live path.
+  * TELEGRAM_BOT_TOKEN in env (legacy fallback; never used by the cron).
 
 Bot API: POST https://api.telegram.org/bot<token>/sendMessage
 """
+import importlib.util
 import json
 import os
 import urllib.request
@@ -37,12 +43,36 @@ def format_alert_message(alert):
     )
 
 
-def send_telegram_message(text):
-    """Send via Bot API. Returns (ok, error-or-None). Never logs the token."""
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+def send_telegram_message(text, helper_path=None):
+    """Send a message. Returns (ok, error-or-None, message_id-or-None).
+    Never logs the token.
+
+    helper_path: path to the vault-backed connector helper. When given, the
+    send goes through the helper's call("sendMessage", ...) and the bot
+    token never enters this process's environment at all.
+    """
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token or not chat_id:
-        return False, "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set in env"
+    if not chat_id:
+        return False, "TELEGRAM_CHAT_ID not set in env", None
+    if helper_path:
+        try:
+            spec = importlib.util.spec_from_file_location(
+                "tg_longtail_helper", helper_path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            payload = mod.call("sendMessage", {
+                "chat_id": chat_id,
+                "text": text,
+                "disable_web_page_preview": True,
+            })
+        except Exception as e:  # noqa: BLE001 - report, don't crash the poller
+            return False, str(e), None
+        if payload.get("ok"):
+            return True, None, (payload.get("result") or {}).get("message_id")
+        return False, str(payload), None
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        return False, "TELEGRAM_BOT_TOKEN not set in env (and no helper_path)", None
     body = json.dumps({"chat_id": chat_id, "text": text,
                        "disable_web_page_preview": True}).encode()
     req = urllib.request.Request(
@@ -54,9 +84,11 @@ def send_telegram_message(text):
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             payload = json.load(resp)
-        return bool(payload.get("ok")), None if payload.get("ok") else str(payload)
+        if payload.get("ok"):
+            return True, None, (payload.get("result") or {}).get("message_id")
+        return False, str(payload), None
     except Exception as e:  # noqa: BLE001 - report, don't crash the poller
-        return False, str(e)
+        return False, str(e), None
 
 
 if __name__ == "__main__":

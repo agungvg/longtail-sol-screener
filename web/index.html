@@ -321,7 +321,7 @@
   .farrow { align-self: center; color: var(--faint); font-weight: 700; }
   .ocols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 6px; }
   .ocol h3 { margin: 0 0 10px; font-size: 0.95rem; }
-  .ocol h3 span { color: var(--faint); font-weight: 400; font-size: 0.82rem; }
+  .ocol h3 span { color: var(--faint); font-weight: 400; font-size: 0.82rem; display: block; margin-top: 2px; }
   .obucket { display: grid; grid-template-columns: 150px 1fr 34px; align-items: center; gap: 8px; margin: 7px 0; font-size: 0.86rem; }
   .obucket .olabel { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .obar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
@@ -337,6 +337,55 @@
   .otake { border-left: 3px solid var(--lime); padding: 2px 0 2px 12px; margin: 14px 0 4px; color: var(--text); font-size: 0.95rem; }
   .omethod { font-size: 0.82rem; color: var(--faint); margin-top: 12px; }
 
+  /* ---------- provenance: DATA // COINGECKO ---------- */
+  .prov {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px 14px; margin: 4px 0 22px;
+  }
+  .prov-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .prov-head h2 { margin: 0; font-size: 1.05rem; letter-spacing: 0.08em; }
+  .prov-head h2::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--lime); margin-right: 9px; }
+  .prov-head span { color: var(--faint); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; }
+  .prov-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .ptile { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .ptile b { display: block; font-size: 1.02rem; letter-spacing: -0.01em; overflow-wrap: normal; }
+  .ptile span { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+  .ptile em { display: block; font-style: normal; color: var(--faint); font-size: 0.72rem; }
+  .endpoints {
+    background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line-soft); border-radius: 12px;
+    padding: 12px 14px; margin: 0 0 12px; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.65; color: #c6d2cb;
+    white-space: pre; overflow-wrap: normal;
+  }
+  .prov-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 10px; }
+  .prov-note code { color: var(--text); font-size: 0.84em; }
+
+  /* ---------- per-pool detail: score breakdown + facts ---------- */
+  .bd { border-top: 1px solid var(--line-soft); padding-top: 10px; margin: 12px 0 4px; }
+  .bd-title { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 7px; }
+  .bd-row { display: grid; grid-template-columns: 104px 1fr 62px; align-items: center; gap: 8px; margin: 5px 0; font-size: 0.82rem; }
+  .bd-row span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bd-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+  .bd-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--purple)); }
+  .bd-row b { text-align: right; font-weight: 700; }
+  .detail-lines { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; font-size: 0.83rem; color: var(--muted); margin: 10px 0 0; }
+  .detail-lines div { overflow-wrap: anywhere; }
+  .detail-lines b { color: var(--text); font-weight: 600; }
+  .detail-lines .wide { grid-column: 1 / -1; }
+  .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+  .stale-note {
+    border: 1px solid rgba(240, 168, 50, 0.4); background: var(--amber-dim);
+    border-radius: 12px; padding: 10px 14px; font-size: 0.88rem; color: #f5cf8a; margin: 0 0 14px;
+  }
+  .stale-note b { color: #ffd98a; }
+  .rules h3 { font-size: 0.98rem; margin: 18px 0 6px; }
+  .rules h3::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--purple); margin-right: 8px; }
+  .veto-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .veto-strip span { border: 1px solid rgba(255, 92, 122, 0.4); background: rgba(255, 92, 122, 0.1); color: #ff9db1; border-radius: 999px; padding: 4px 11px; font-size: 0.8rem; font-weight: 600; }
+  .caveats { color: var(--muted); font-size: 0.9rem; }
+  .caveats li { margin: 4px 0; }
+
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; }
     .ocols { grid-template-columns: 1fr; }
@@ -350,6 +399,8 @@
     .row-split { grid-column: 1 / -1; }
     .row-actions { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
     .row-link { border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; }
+    .prov-tiles { grid-template-columns: repeat(2, 1fr); }
+    .detail-lines { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 30px; }
@@ -424,6 +475,15 @@
         <button type="button" class="view-btn" data-view="list" aria-pressed="false">☰ List</button>
       </div>
     </div>
+    <section class="prov" id="provenance" aria-label="Data provenance">
+      <div class="prov-head"><h2>DATA // COINGECKO</h2><span>WHERE EVERY NUMBER ON THIS PAGE COMES FROM</span></div>
+      <div class="prov-tiles" id="prov-tiles"><p>Loading provenance…</p></div>
+      <pre class="endpoints">GET /onchain/networks/solana/new_pools — discovery: newest Solana pools, polled every 5 min
+GET /onchain/networks/solana/pools/{address} — Stage-2 re-check: reserve, volume, buys/sells, traders, price change
+GET /simple/price?ids=solana&amp;vs_currencies=usd — SOL price, context only (fetched once, at the first poll)</pre>
+      <p class="prov-note">Every number on this page came from <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> Pro API (Analyst plan) — no other price source. The dashboard never calls CoinGecko from your browser; it renders the static snapshot in <code>alerts.json</code> (alert feed) and <code>outcomes.json</code> (outcomes), written by the screener. <b>Snapshot, not live prices:</b> figures are as of the last poll below, and a new poll rewrites <code>alerts.json</code> every 5 minutes while the poller runs. Every pool links out to its <a href="https://www.geckoterminal.com/solana" target="_blank" rel="noopener">GeckoTerminal</a> pool page. Reproduce any score: <a href="https://github.com/agungvg/longtail-sol-screener/blob/main/BUILD-BRIEF.md" target="_blank" rel="noopener">BUILD-BRIEF.md ↗</a> + <a href="https://github.com/agungvg/longtail-sol-screener" target="_blank" rel="noopener">screener.py ↗</a>.</p>
+      <p class="prov-note" id="prov-fresh">Snapshot — static, not live.</p>
+    </section>
     <div id="alerts" class="grid"></div>
 
     <section class="outcomes" id="outcomes">
@@ -431,6 +491,7 @@
       <p>Outcomes, not opinions: what actually happened to the pools this run
       watched, between first sight and re-check. Every number below is computed
       from the screener's own decision log — no estimates, no backtest.</p>
+      <p class="stale-note" id="outcomes-cover">Loading coverage…</p>
       <div id="outcomes-body"><p>Loading outcomes…</p></div>
     </section>
 
@@ -449,6 +510,40 @@
         <tr><td>Volume (window)</td><td>20</td><td>≥$1k: 20 · ≥$300: 14 · ≥$100: 8 · ≥$50: 4</td></tr>
         <tr><td>Momentum (price change)</td><td>15</td><td>≥+10%: 15 · ≥0%: 8 · &gt;−20%: 3</td></tr>
       </table>
+      <h3>Thresholds — the two bars, in plain numbers</h3>
+      <p><b>Watch ≥ 40</b> (Stage 1, first sight, 5-min window) puts a pool on the watchlist — nothing alerts here. <b>Alert ≥ 60</b> (Stage 2, re-check, 15-min window) with <b>no hard veto</b> sends the alert. At most 5 new pools join the watchlist per poll and at most 8 are re-checked per poll (oldest first); a pool is re-checked only at age 5–30 min and expires after 30 min without an alert. A pool alerts at most once.</p>
+      <h3>Hard vetoes — any one blocks the alert, even at score 100</h3>
+      <div class="veto-strip"><span>Reserve &lt; $300 at re-check</span><span>Reserve collapsed &gt; 80% vs first sight</span><span>15-min change &lt; −50%</span><span>Fewer than 3 traders</span></div>
+      <h3>What each number means</h3>
+      <table>
+        <tr><th>Figure</th><th>Definition</th><th>Window / source</th></tr>
+        <tr><td>Score</td><td>Sum of the 5 components above, 0–100</td><td>Stage 1: 5-min window · Stage 2: 15-min window</td></tr>
+        <tr><td>FDV</td><td>Fully diluted valuation, USD</td><td>CoinGecko pool detail (<code>fdv_usd</code>)</td></tr>
+        <tr><td>Reserve</td><td>USD value of liquidity in the pool</td><td>CoinGecko pool detail (<code>reserve_in_usd</code>)</td></tr>
+        <tr><td>Volume</td><td>USD traded in the window</td><td>CoinGecko <code>volume_usd</code>, m5 / m15</td></tr>
+        <tr><td>Traders</td><td>Unique wallets: buyers + sellers</td><td>CoinGecko <code>transactions</code>, m5 / m15</td></tr>
+        <tr><td>Price change</td><td>Pool price change over the window</td><td>CoinGecko <code>price_change_percentage</code>, m5 / m15</td></tr>
+        <tr><td>Buy share</td><td>Buys ÷ (buys + sells); buy pressure is scored only with ≥ 10 trades</td><td>CoinGecko <code>transactions</code>, m5 / m15</td></tr>
+        <tr><td>Pool age at alert</td><td>Minutes from pool creation (<code>pool_created_at</code>) to the alert</td><td>Computed from the alert's own timestamps</td></tr>
+      </table>
+      <h3>Risk flags — shown on every alert, never hidden</h3>
+      <table>
+        <tr><th>Flag</th><th>Means</th></tr>
+        <tr><td>LOW_LIQUIDITY</td><td>Reserve under $1,000</td></tr>
+        <tr><td>FEW_TRADERS</td><td>Fewer than 10 unique traders in the window</td></tr>
+        <tr><td>SHARP_PUMP</td><td>Price change ≥ +50% in the window — could be a spike</td></tr>
+        <tr><td>SELL_HEAVY</td><td>Buy share under 50% despite passing the score</td></tr>
+        <tr><td>MICRO_FDV</td><td>FDV under $5,000</td></tr>
+        <tr><td>RESERVE_COLLAPSED</td><td>Reserve under 20% of first sight (liquidity pulled)</td></tr>
+        <tr><td>SAME_NAME_POOLS</td><td>Another pool with the same token name was seen — copycat / multi-pool token; dedupe is by pool address, never by name</td></tr>
+      </table>
+      <h3>Caveats — read before trusting any number here</h3>
+      <ul class="caveats">
+        <li><b>Snapshot, not live.</b> Every figure is as of the last poll (see DATA // COINGECKO above). A pool's numbers move within minutes of launch — in calibration the same pool scored 47 then 65 one minute apart, which is why the screener re-checks before alerting.</li>
+        <li><b>An alert is a flag to look at, not a recommendation to buy.</b> Most new Solana pools are noise: in calibration only 6 of 40 pools would have passed the first-sight bar, and Stage 2 alerts strictly fewer.</li>
+        <li><b>Minutes-later window only.</b> The outcomes section covers first sight → re-check minutes later, not 7- or 30-day survival — that needs a longer run.</li>
+        <li><b>CoinGecko Analyst access for this hackathon ends 31 Dec 2026.</b></li>
+      </ul>
       <p>Full model, calibration and veto list: <a href="https://github.com/agungvg/longtail-sol-screener/blob/main/BUILD-BRIEF.md">BUILD-BRIEF.md</a>.
       Data: CoinGecko Pro API (Analyst plan), Solana <code>new_pools</code> + pool detail.
       This page is a static snapshot generated by the screener — it never calls
@@ -460,24 +555,69 @@
 <footer>
   <div class="wrap">
     Long Tail hackathon (CoinGecko API × Superteam, AI Agents track) · Built by @agungvg ·
+    Data: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a> Pro API (Analyst plan) · Pool pages: <a href="https://www.geckoterminal.com/solana" target="_blank" rel="noopener">GeckoTerminal</a> ·
     Not financial advice. An alert is a flag to look at, not a recommendation to buy.
   </div>
 </footer>
 
 <script>
+/* Shared state so the outcomes coverage note can compare both snapshots. */
+let alertsData = null, outcomesData = null;
+function utcStr(s) { try { return new Date(s).toISOString().replace("T", " ").slice(0, 19); } catch (e) { return "—"; } }
+function utcShort(s) { try { return new Date(s).toISOString().replace("T", " ").slice(0, 16) + " UTC"; } catch (e) { return "—"; } }
+function ptile(v, label, sub) { return '<div class="ptile"><b>' + esc(v) + "</b><span>" + esc(label) + "</span><em>" + esc(sub) + "</em></div>"; }
+function renderProvenance(d) {
+  const c = d.counts || {};
+  const dex = {};
+  (d.alerts || []).forEach(a => { const k = a.dex || "unknown"; dex[k] = (dex[k] || 0) + 1; });
+  const dexStr = Object.entries(dex).sort((x, y) => y[1] - x[1]).map(([k, v]) => v + " " + k).join(" · ") || "—";
+  document.getElementById("prov-tiles").innerHTML =
+    ptile(utcShort(d.generated_at), "Snapshot — last poll", "static, not live prices") +
+    ptile(fmt(d.polls), "Polls run", "one poll every 5 min") +
+    ptile(fmt(c.seen), "Pools seen", "CoinGecko new_pools feed") +
+    ptile(fmt(c.alerted), "Alerts sent", "Stage-2 score ≥ 60, no veto") +
+    ptile(dexStr, "Alerts by DEX", "n = " + (d.alerts || []).length + " alerts shown") +
+    ptile(d.sol_usd ? "$" + d.sol_usd : "—", "SOL / USD", "context only — fetched once, first poll");
+  document.getElementById("prov-fresh").innerHTML =
+    "Snapshot as of <b>" + utcStr(d.generated_at) + " UTC</b> · " + (d.polls ?? 0) + " polls · " +
+    (c.seen ?? 0) + " pools seen · " + (c.alerted ?? 0) + " alerts · " + (c.watching ?? 0) + " watching · " +
+    (c.dropped ?? 0) + " dropped · " + (c.expired ?? 0) + " expired. Next refresh = next poll (every 5 min while the poller runs) + redeploy.";
+}
+function maybeCoverage() {
+  if (!alertsData || !outcomesData) return;
+  const el = document.getElementById("outcomes-cover");
+  if (!el) return;
+  const run = outcomesData.run || {}, f = outcomesData.funnel || {};
+  const end = run.ended_at || "";
+  const outside = (alertsData.alerts || []).filter(a => a.alerted_at && end && a.alerted_at > end).length;
+  el.innerHTML = "<b>Coverage note:</b> this section covers only the smoke-test run " +
+    utcShort(run.started_at) + " – " + utcShort(end) + " (" + (run.polls ?? "—") + " polls · " +
+    (f.seen ?? "—") + " pools seen · " + (run.decisions_logged ?? "—") + " decisions logged). " +
+    "The alert feed above is cumulative through the latest snapshot (" + (alertsData.polls ?? "—") + " polls · " +
+    ((alertsData.counts || {}).seen ?? "—") + " pools seen · " + ((alertsData.counts || {}).alerted ?? "—") +
+    " alerts as of " + utcStr(alertsData.generated_at) + " UTC). " +
+    outside + " of the " + (alertsData.alerts || []).length +
+    " alerts above fall outside the outcomes window — recompute with <code>python3 compute_outcomes.py</code> to extend coverage.";
+}
 fetch("alerts.json").then(r => r.json()).then(d => {
+  alertsData = d;
   const c = d.counts || {};
   document.getElementById("stats").innerHTML =
-    stat(c.alerted ?? 0, "alerts sent", "passed the Stage-2 bar") +
-    stat(c.seen ?? 0, "pools seen", "scanned this run") +
-    stat(c.watching ?? 0, "watching now", "on the Stage-1 list") +
+    stat(c.alerted ?? 0, "alerts sent", "Stage-2 bar: score ≥ 60, no veto") +
+    stat(c.seen ?? 0, "pools seen", "via CoinGecko new_pools") +
+    stat(c.watching ?? 0, "watching now", "Stage-1 score ≥ 40") +
     stat(c.dropped ?? 0, "watched, no alert", "failed the re-check");
   document.getElementById("meta").textContent =
-    "Last poll: " + (d.generated_at ? new Date(d.generated_at).toLocaleString() : "—") +
-    " · Polls run: " + (d.polls ?? 0);
+    "Snapshot as of " + (d.generated_at ? utcStr(d.generated_at) + " UTC" : "—") +
+    " · Polls run: " + (d.polls ?? 0) +
+    " · Static snapshot — refresh = re-run the screener + redeploy";
   if (d.sol_usd) {
-    document.getElementById("solPrice").innerHTML = "SOL <b>$" + d.sol_usd + "</b>";
+    const chip = document.getElementById("solPrice");
+    chip.innerHTML = "SOL <b>$" + d.sol_usd + "</b>";
+    chip.title = "SOL/USD from CoinGecko /simple/price — fetched once at the first poll, context only";
   }
+  renderProvenance(d);
+  maybeCoverage();
   const box = document.getElementById("alerts");
   if (!d.alerts || !d.alerts.length) {
     box.innerHTML = '<div class="empty">No alerts yet — the screener is watching, ' +
@@ -489,8 +629,11 @@ fetch("alerts.json").then(r => r.json()).then(d => {
   renderFeed();
 }).catch(() => {
   document.getElementById("meta").textContent = "Could not load alerts.json.";
+  document.getElementById("prov-tiles").innerHTML = "<p>Provenance could not be loaded (alerts.json missing).</p>";
 });
 fetch("outcomes.json").then(r => r.json()).then(o => {
+  outcomesData = o;
+  maybeCoverage();
   const f = o.funnel || {}, rc = o.reserve_change_first_sight_to_recheck_pct || {},
     b = rc.buckets || {}, vs = o.alerted_vs_dropped_at_recheck || {},
     dw = o.dropped_why || {}, vk = dw.veto_kinds || {};
@@ -503,7 +646,8 @@ fetch("outcomes.json").then(r => r.json()).then(o => {
   document.getElementById("outcomes-body").innerHTML =
     '<p class="lede">Of <b>' + f.seen + ' pools</b> seen in this run, ' +
     f.watched + ' made the watchlist and ' + f.rechecked + ' were re-checked ' +
-    'a median of ' + (o.recheck.median_age_min ?? "—") + ' minutes later: ' +
+    'a median of ' + (o.recheck.median_age_min ?? "—") + ' minutes later (range ' +
+    (o.recheck.age_range_min ? o.recheck.age_range_min[0] + "–" + o.recheck.age_range_min[1] + " min" : "—") + '): ' +
     '<b>' + f.alerted + ' alerted</b>, ' + f.dropped + ' dropped, ' +
     (f.still_watching ?? 0) + ' still watching when the run ended.</p>' +
     '<div class="funnel">' +
@@ -514,7 +658,7 @@ fetch("outcomes.json").then(r => r.json()).then(o => {
     '<div class="fstep hot"><b>' + f.alerted + '</b><span>alerted</span></div><div class="farrow">→</div>' +
     '<div class="fstep cold"><b>' + f.dropped + '</b><span>dropped</span></div>' +
     '</div>' +
-    '<div class="ocols"><div class="ocol"><h3>Reserve change, first sight → re-check <span>n=' + rc.n + ', median ' + (rc.median ?? "—") + '%</span></h3>' +
+    '<div class="ocols"><div class="ocol"><h3>Reserve change, first sight → re-check <span>n=' + rc.n + ', median ' + (rc.median ?? "—") + '% · mean ' + (rc.mean ?? "—") + '% · range ' + (rc.min ?? "—") + '% to +' + (rc.max ?? "—") + '%</span></h3>' +
     bar("Collapsed &gt;80%", b.collapsed_over_80 || 0, "bad") +
     bar("Down 50–80%", b.down_50_to_80 || 0, "bad") +
     bar("Down 0–50%", b.down_0_to_50 || 0, "") +
@@ -542,6 +686,8 @@ fetch("outcomes.json").then(r => r.json()).then(o => {
 }).catch(() => {
   document.getElementById("outcomes-body").innerHTML =
     "<p>Outcomes data (outcomes.json) could not be loaded.</p>";
+  document.getElementById("outcomes-cover").textContent =
+    "Coverage unknown — outcomes.json could not be loaded.";
 });
 /* ---------- view toggle: Kotak (grid) / Baris (list) ---------- */
 let currentAlerts = [];
@@ -613,6 +759,36 @@ function loadChart(box) {
   }
   box.dataset.loaded = "1";
 }
+/* Per-pool detail: score breakdown (from alerts.json) + facts (computed
+   from the alert's own timestamps — pool age, total trades, window). */
+function ageMin(a) {
+  try {
+    const c = new Date(a.created_at), t = new Date(a.alerted_at);
+    if (isNaN(c) || isNaN(t)) return "—";
+    return ((t - c) / 60000).toFixed(1);
+  } catch (e) { return "—"; }
+}
+function breakdownHtml(a) {
+  const b = a.breakdown || {};
+  const rows = [["Liquidity", b.liquidity, 25], ["Traction", b.traction, 20],
+    ["Buy pressure", b.buy_pressure, 20], ["Volume", b.volume, 20], ["Momentum", b.momentum, 15]];
+  return '<div class="bd-title">Score breakdown — alert bar 60/100 · Stage 2, 15-min window (m15)</div>' +
+    rows.map(([label, v, max]) => {
+      const val = (v === null || v === undefined) ? 0 : v;
+      return '<div class="bd-row"><span>' + label + '</span>' +
+        '<div class="bd-bar"><i style="width:' + Math.round(100 * val / max) + '%"></i></div>' +
+        "<b>" + val + " / " + max + "</b></div>";
+    }).join("");
+}
+function detailLines(a) {
+  const total = (a.buys || 0) + (a.sells || 0);
+  return "<div>Pool age at alert <b>" + ageMin(a) + " min</b></div>" +
+    "<div>Created <b>" + utcShort(a.created_at) + "</b></div>" +
+    "<div>Alerted <b>" + utcShort(a.alerted_at) + "</b></div>" +
+    "<div>Total trades <b>" + fmt(total) + " (" + fmt(a.buys) + " buys · " + fmt(a.sells) + " sells)</b></div>" +
+    "<div>Window <b>m15 (15-min)</b> · Buy share <b>" + Math.round((a.buy_share || 0) * 100) + "%</b></div>" +
+    '<div class="wide">Pool <b class="addr">' + esc(a.address || "—") + "</b></div>";
+}
 function renderFeed() {
   const box = document.getElementById("alerts");
   box.className = currentView === "list" ? "list" : "grid";
@@ -644,7 +820,7 @@ function renderCard(a) {
     '<div class="card-top"><h2>' + esc(a.name || a.address) + '</h2>' +
     '<span class="dex">' + esc(a.dex || "") + '</span>' +
     '<span class="chg ' + (chg >= 0 ? "up" : "down") + '">' + (chg >= 0 ? "+" : "") + chg + '%</span></div>' +
-    '<p class="card-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p>' +
+    '<p class="card-meta">alerted ' + utcShort(a.alerted_at) + ' · pool age ' + ageMin(a) + ' min</p>' +
     '<div class="metrics">' +
       metric("FDV", "$" + fmt(a.fdv_usd)) +
       metric("Reserve", "$" + fmt(a.reserve_usd)) +
@@ -652,6 +828,8 @@ function renderCard(a) {
       metric("Traders", fmt(a.traders)) +
     '</div>' +
     '<div class="split">' + splitParts(a) + '</div>' +
+    '<div class="bd">' + breakdownHtml(a) + '</div>' +
+    '<div class="detail-lines">' + detailLines(a) + '</div>' +
     '<ul class="reasons">' + reasons + "</ul>" +
     (flags ? '<div class="flags">⚠️ ' + flags + "</div>" : "") +
     '<a class="pool-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">View pool on GeckoTerminal ↗</a>' +
@@ -681,7 +859,8 @@ function renderRow(a) {
       '<a class="row-link" href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">↗ <span>GeckoTerminal</span></a>' +
     "</div>" +
     '<div class="row-reasons" hidden><ul>' + reasons + "</ul>" +
-    '<p class="row-meta">alerted ' + new Date(a.alerted_at).toLocaleString() + '</p>' +
+    '<div class="bd">' + breakdownHtml(a) + '</div>' +
+    '<div class="detail-lines">' + detailLines(a) + '</div>' +
     '<div class="chart-wrap"><div class="chart-box" data-embed="' + esc(embedUrl(a)) + '"></div></div>' +
     '<p class="row-meta"><a href="' + esc(a.pool_url || "") + '" target="_blank" rel="noopener">View chart on GeckoTerminal ↗</a></p></div>' +
     "</article>";

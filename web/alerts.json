@@ -1,15 +1,185 @@
 {
-  "generated_at": "2026-12-04T02:14:23.648056+00:00",
+  "generated_at": "2026-12-04T02:24:29.320974+00:00",
   "sol_usd": 66.92,
-  "polls": 9,
+  "polls": 11,
   "counts": {
-    "seen": 172,
-    "watching": 15,
-    "alerted": 21,
-    "dropped": 21,
+    "seen": 212,
+    "watching": 24,
+    "alerted": 26,
+    "dropped": 32,
     "expired": 11
   },
   "alerts": [
+    {
+      "address": "9nSC1pyo4KG33Q9hhpovm4QjjqVYDe4JrGZaoxwhdQ4J",
+      "name": "Anthropic / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:14:06Z",
+      "alerted_at": "2026-12-04T02:24:29.320974+00:00",
+      "score": 67,
+      "breakdown": {
+        "liquidity": 12,
+        "traction": 20,
+        "buy_pressure": 12,
+        "volume": 20,
+        "momentum": 3
+      },
+      "fdv_usd": 1950.693527,
+      "reserve_usd": 1546.5341,
+      "volume_usd": 3122.6622304903,
+      "buys": 38,
+      "sells": 29,
+      "traders": 50,
+      "chg_pct": -19.165,
+      "buy_share": 0.567,
+      "flags": [
+        "MICRO_FDV",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $1,547 \u2014 modest but present",
+        "50 unique traders, 38 buys vs 29 sells (57% buys)",
+        "Volume $3,123 in the window, price -19.2%",
+        "Risk flags: MICRO_FDV, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/9nSC1pyo4KG33Q9hhpovm4QjjqVYDe4JrGZaoxwhdQ4J"
+    },
+    {
+      "address": "38nQHTLmT4wN4ChtXYs3gx6PCP6vy3CNbK7rwwwRsnkb",
+      "name": "ZCOIN / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:08:18Z",
+      "alerted_at": "2026-12-04T02:19:18.213355+00:00",
+      "score": 64,
+      "breakdown": {
+        "liquidity": 12,
+        "traction": 20,
+        "buy_pressure": 12,
+        "volume": 20,
+        "momentum": 0
+      },
+      "fdv_usd": 1931.604577,
+      "reserve_usd": 1531.888,
+      "volume_usd": 3885.8292495379,
+      "buys": 13,
+      "sells": 10,
+      "traders": 23,
+      "chg_pct": -34.098,
+      "buy_share": 0.565,
+      "flags": [
+        "MICRO_FDV",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $1,532 \u2014 modest but present",
+        "23 unique traders, 13 buys vs 10 sells (56% buys)",
+        "Volume $3,886 in the window, price -34.1%",
+        "Risk flags: MICRO_FDV, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/38nQHTLmT4wN4ChtXYs3gx6PCP6vy3CNbK7rwwwRsnkb"
+    },
+    {
+      "address": "AAYcHEPGDuKMNjoFneUXD37A3o3eVeCgMDUdTUDEHiL6",
+      "name": "uinhim / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:08:03Z",
+      "alerted_at": "2026-12-04T02:19:18.213355+00:00",
+      "score": 92,
+      "breakdown": {
+        "liquidity": 25,
+        "traction": 20,
+        "buy_pressure": 12,
+        "volume": 20,
+        "momentum": 15
+      },
+      "fdv_usd": 18920.36915,
+      "reserve_usd": 5892.1693,
+      "volume_usd": 1344.4294450214,
+      "buys": 151,
+      "sells": 106,
+      "traders": 58,
+      "chg_pct": 390.072,
+      "buy_share": 0.588,
+      "flags": [
+        "SHARP_PUMP",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $5,892 \u2014 real money in the pool",
+        "58 unique traders, 151 buys vs 106 sells (59% buys)",
+        "Volume $1,344 in the window, price +390.1%",
+        "Risk flags: SHARP_PUMP, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/AAYcHEPGDuKMNjoFneUXD37A3o3eVeCgMDUdTUDEHiL6"
+    },
+    {
+      "address": "CrRZi9HzkJoMpoqogt7CwwbdcEgWhwv4FA2chSDeWQy7",
+      "name": "XDRK / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:08:02Z",
+      "alerted_at": "2026-12-04T02:19:18.213355+00:00",
+      "score": 73,
+      "breakdown": {
+        "liquidity": 18,
+        "traction": 20,
+        "buy_pressure": 6,
+        "volume": 14,
+        "momentum": 15
+      },
+      "fdv_usd": 8516.459586,
+      "reserve_usd": 3247.2349,
+      "volume_usd": 581.3271611195,
+      "buys": 37,
+      "sells": 32,
+      "traders": 20,
+      "chg_pct": 120.767,
+      "buy_share": 0.536,
+      "flags": [
+        "SHARP_PUMP",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $3,247 \u2014 real money in the pool",
+        "20 unique traders, 37 buys vs 32 sells (54% buys)",
+        "Volume $581 in the window, price +120.8%",
+        "Risk flags: SHARP_PUMP, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/CrRZi9HzkJoMpoqogt7CwwbdcEgWhwv4FA2chSDeWQy7"
+    },
+    {
+      "address": "5K6rwy8y9CEo6j3Ui6p6d2q8Eftw4nycsf3aFqYaFR1K",
+      "name": "Spiral / SOL",
+      "dex": "pump-fun",
+      "created_at": "2026-12-04T02:08:02Z",
+      "alerted_at": "2026-12-04T02:19:18.213355+00:00",
+      "score": 72,
+      "breakdown": {
+        "liquidity": 12,
+        "traction": 20,
+        "buy_pressure": 20,
+        "volume": 20,
+        "momentum": 0
+      },
+      "fdv_usd": 1925.667359,
+      "reserve_usd": 1526.518,
+      "volume_usd": 7196.6293635357,
+      "buys": 859,
+      "sells": 89,
+      "traders": 174,
+      "chg_pct": -39.348,
+      "buy_share": 0.906,
+      "flags": [
+        "MICRO_FDV",
+        "SAME_NAME_POOLS"
+      ],
+      "reasons": [
+        "Liquidity $1,527 \u2014 modest but present",
+        "174 unique traders, 859 buys vs 89 sells (91% buys)",
+        "Volume $7,197 in the window, price -39.3%",
+        "Risk flags: MICRO_FDV, SAME_NAME_POOLS"
+      ],
+      "pool_url": "https://www.geckoterminal.com/solana/pools/5K6rwy8y9CEo6j3Ui6p6d2q8Eftw4nycsf3aFqYaFR1K"
+    },
     {
       "address": "6XNVYeeh66ZT1ANPo1ch9q4WTgq5VLZTRaZsBfDeE4L3",
       "name": "QI / SOL",
